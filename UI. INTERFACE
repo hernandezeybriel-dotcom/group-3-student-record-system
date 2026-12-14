@@ -1,1 +1,270 @@
-User Interface 
+//HTML.CODE
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student Records Management System</title>
+<meta name="claude:search" content="A student portal web app for Dalubhasaan ng Lungsod ng San Pablo with login and registration, an editable student ID card, document uploads, and a records manager that adds, deletes and sorts students like a linked list. Green and white mobile-first design. Also called a student record management system.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--green:#4f973f;--green-d:#0b7a35;--ink:#111;--muted:#555;--card:#eaeeea;--bg:#f6f8f6;--line:#cfd6cf;--field:#fff;--dark:#3b3b3b;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ink:#f1f4f1;--muted:#b4bdb4;--card:#222a22;--bg:#161b16;--line:#3a453a;--field:#2b332b;--green:#3d7a31;--green-d:#1c8f48}}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#f1f4f1;--muted:#b4bdb4;--card:#222a22;--bg:#161b16;--line:#3a453a;--field:#2b332b;--green:#3d7a31;--green-d:#1c8f48}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;border:0}
+input,select{font:inherit;color:var(--ink)}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(90deg,#5ee0e6,#1c78c4 55%,#0540a8)}
+.panel{width:100%;max-width:340px;border-radius:44px;overflow:hidden;background:#f1f4f1;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.panel .top{padding:34px 0 26px;display:flex;justify-content:center}
+.welcome{margin:0;padding:0 24px;text-align:center;color:#1d4d19;font-size:27px;line-height:1.2;font-weight:800}.welcome small{display:block;font-size:15px;font-weight:600;color:#4f973f;margin-bottom:6px}
+.panel .bot{background:var(--green);padding:34px 26px 26px;display:flex;flex-direction:column;gap:14px}
+.pill{display:flex;align-items:center;gap:10px;background:#f7faf7;border-radius:30px;padding:0 18px;height:50px}
+.pill input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#1d4d19;font-size:14px}
+.pill input::placeholder{color:#4f973f}
+.pill svg{flex:none}
+.go{height:50px;border-radius:30px;background:#3b3b3b;color:#fff;font-weight:700;font-size:16px}
+.link{background:none;color:#9fe9ee;font-size:12px;text-align:center;text-decoration:underline}
+.msg{min-height:18px;color:#ffe2df;font-size:13px;text-align:center}
+header{background:var(--green);color:#fff;display:flex;align-items:center;gap:14px;padding:22px 16px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:22px;flex:1;letter-spacing:.5px}
+.ico{background:none;color:#fff;font-size:26px;line-height:1;padding:4px}
+.avatar{width:44px;height:30px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center}
+.drawer{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4)}
+.drawer nav{width:250px;max-width:80%;height:100%;background:var(--bg);padding:calc(30px + env(safe-area-inset-top,0px)) 16px 16px;display:flex;flex-direction:column;gap:6px}
+.drawer nav button{background:none;color:var(--ink);text-align:left;padding:13px 12px;border-radius:12px;font-size:16px}
+.drawer nav button.on{background:var(--green);color:#fff}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;margin-bottom:18px}
+.photo{width:150px;height:150px;border:2px solid var(--ink);background:var(--field);object-fit:cover;display:block;margin:10px auto}
+.photo.sm{width:100px;height:100px;margin:0}
+.idcard{text-align:center}
+.idcard h2{font-size:30px;margin:14px 0 8px;font-weight:800;word-break:break-word}
+.idcard p{margin:2px 0;color:var(--ink);font-size:15px}
+.idcard hr{border:0;border-top:1px solid var(--line);margin:16px 0 0}
+.row{display:flex;gap:12px;justify-content:center;margin-top:18px}
+.btn{padding:11px 26px;border-radius:12px;font-weight:700;background:transparent;color:var(--ink)}
+.btn.p{background:var(--green-d);color:#fff}
+.btn.d{background:var(--err);color:#fff;padding:7px 12px;font-size:13px}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--muted);text-align:left}
+.form input,.form select,.tools select{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.head{display:flex;gap:16px;align-items:center}
+.head h2{margin:0 0 6px;font-size:26px}
+.head p{margin:1px 0;font-size:14px}
+h3{margin:0 0 10px;border-left:6px solid var(--green-d);padding-left:10px;font-size:20px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doc{border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.doc .box{background:var(--field);border-radius:12px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);overflow:hidden;font-size:12px;padding:6px;word-break:break-all}
+.doc .box img{max-width:100%;max-height:100%}
+.doc .acts{display:flex;gap:6px;justify-content:center}
+.up{background:var(--green-d);color:#fff;border-radius:16px;padding:8px 16px;font-weight:600;font-size:14px}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.tools select{flex:1}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:18px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:24px;font-size:14px;z-index:50;max-width:90%;text-align:center}
+.toast.err{background:var(--err)}
+</style>
+</head>
+<body>
+
+<section id="auth" class="auth">
+  <div class="panel">
+    <div class="top">
+      <h1 class="welcome"><small>Welcome to</small>Student Records Management System</h1>
+    </div>
+    <form class="bot" id="loginForm" autocomplete="off">
+      <label class="pill"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="7" r="5" fill="#0fb865"/><path d="M3 24v-9h20v9z" fill="#0fb865"/></svg><input id="lid" inputmode="numeric" placeholder="STUDENT ID NO." aria-label="Student ID"></label>
+      <label class="pill"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 1l11 4v8c0 7-5 10-11 12C7 23 2 20 2 13V5z" fill="#0fb865"/><path d="M8 13l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/></svg><input id="lpw" type="password" placeholder="PASSWORD" aria-label="Password"></label>
+      <button class="go" type="submit">LOGIN</button>
+      <button class="link" type="button" id="toReg">REGISTER/FORGOT PASSWORD</button>
+      <div class="msg" id="lmsg" role="alert"></div>
+    </form>
+    <form class="bot" id="regForm" hidden autocomplete="off">
+      <label class="pill"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="7" r="5" fill="#0fb865"/><path d="M3 24v-9h20v9z" fill="#0fb865"/></svg><input id="rid" inputmode="numeric" placeholder="STUDENT ID NO." aria-label="Student ID"></label>
+      <label class="pill"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="7" r="5" fill="#0fb865"/><path d="M3 24v-9h20v9z" fill="#0fb865"/></svg><input id="rpw" type="password" placeholder="NEW PASSWORD" aria-label="New password"></label>
+      <label class="pill"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="7" r="5" fill="#0fb865"/><path d="M3 24v-9h20v9z" fill="#0fb865"/></svg><input id="rpw2" type="password" placeholder="CONFIRM PASSWORD" aria-label="Confirm password"></label>
+      <button class="go" type="submit">PROCEED</button>
+      <button class="link" type="button" id="toLogin">BACK TO LOGIN</button>
+      <div class="msg" id="rmsg" role="alert"></div>
+    </form>
+  </div>
+</section>
+
+<section id="app" hidden>
+  <header>
+    <button class="ico" id="menuBtn" aria-label="Open menu">&#9776;</button>
+    <h1 id="title">HOME</h1>
+    <div class="avatar"><svg width="22" height="22" viewBox="0 0 26 26"><circle cx="13" cy="7" r="5" fill="#0fb865"/><path d="M3 24v-9h20v9z" fill="#0fb865"/></svg></div>
+  </header>
+  <div class="drawer" id="drawer" hidden><nav id="nav">
+    <button data-v="home">Home</button><button data-v="docs">Documents</button><button data-v="records">Records</button><button id="logout">Log out</button>
+  </nav></div>
+  <main>
+    <div id="v-home">
+      <div class="card idcard">
+        <img class="photo" id="hPhoto" alt="Student photo">
+        <hr>
+        <div id="hView"></div>
+        <form class="form" id="hEdit" hidden>
+          <label>Student photo<input type="file" id="hFile" accept="image/*"></label>
+          <label>Full name<input id="eName"></label>
+          <div class="grid2"><label>Age<input id="eAge" inputmode="numeric"></label><label>GPA (1.00 to 5.00)<input id="eGpa" inputmode="decimal"></label></div>
+          <label>Course<input id="eCourse" placeholder="e.g. BSCpE"></label>
+          <div class="grid2"><label>Year level<select id="eYear"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option></select></label><label>Section<input id="eSec" placeholder="e.g. 2B"></label></div>
+        </form>
+        <div class="row"><button class="btn" id="editBtn">EDIT</button><button class="btn p" id="saveBtn">SAVE</button></div>
+      </div>
+    </div>
+
+    <div id="v-docs" hidden>
+      <div class="card head"><img class="photo sm" id="dPhoto" alt="Student photo"><div id="dInfo"></div></div>
+      <div class="card"><h3>Documents</h3><div class="docs" id="docGrid"></div></div>
+    </div>
+
+    <div id="v-records" hidden>
+      <div class="card">
+        <h3>Add student</h3>
+        <form class="form" id="addForm" autocomplete="off">
+          <div class="grid2"><label>Student ID<input id="aId" inputmode="numeric"></label><label>Age<input id="aAge" inputmode="numeric"></label></div>
+          <label>Name<input id="aName"></label>
+          <div class="grid2"><label>Year level<input id="aYear" placeholder="2nd Year"></label><label>Course<input id="aCourse" placeholder="BSCpE"></label></div>
+          <label>GPA (1.00 to 5.00)<input id="aGpa" inputmode="decimal"></label>
+          <button class="btn p" type="submit">Add student</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Student records</h3>
+        <div class="tools"><select id="sortSel" aria-label="Sort by"><option value="id">Sort by ID</option><option value="name">Sort by name (A-Z)</option><option value="gpa">Sort by GPA (1.00 is best)</option></select><button class="btn p" id="sortBtn">Sort</button></div>
+        <div class="wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Year</th><th>Course</th><th>GPA</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<script>
+(function(){
+var KEY="dlsp_students_v1", mem=[], me=null;
+function $(s){return document.querySelector(s)}
+function load(){try{var r=localStorage.getItem(KEY);mem=r?JSON.parse(r):[]}catch(e){mem=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem));return true}catch(e){toast("Storage is full. Use a smaller file.",1);return false}}
+function find(id){for(var i=0;i<mem.length;i++)if(mem[i].id===id)return mem[i];return null}
+function toast(t,err){var d=document.createElement("div");d.className="toast"+(err?" err":"");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* validation (same rules as the C++ version) */
+function posInt(t,max){t=String(t).trim();if(!/^\d+$/.test(t))return null;var n=parseInt(t,10);return(n>0&&n<=(max||2147483647))?n:null}
+function gpaOf(t){t=String(t).trim();if(!/^\d+(\.\d+)?$/.test(t))return null;var v=parseFloat(t);return(v>=1&&v<=5)?v:null}
+function okText(t){return t.trim().length>0&&t.indexOf("|")<0}
+
+/* auth */
+var lf=$("#loginForm"),rf=$("#regForm");
+$("#toReg").onclick=function(){lf.hidden=true;rf.hidden=false;$("#lmsg").textContent=""};
+$("#toLogin").onclick=function(){rf.hidden=true;lf.hidden=false;$("#rmsg").textContent=""};
+lf.onsubmit=function(e){e.preventDefault();var id=posInt($("#lid").value),pw=$("#lpw").value,m=$("#lmsg");
+ if(!id){m.textContent="Enter a valid student ID (positive whole number).";return}
+ var s=find(id);if(!s||!s.pw){m.textContent="No account for this ID. Register first.";return}
+ if(s.pw!==pw){m.textContent="Wrong password.";return}
+ m.textContent="";me=id;lf.reset();enter()};
+rf.onsubmit=function(e){e.preventDefault();var id=posInt($("#rid").value),p1=$("#rpw").value,p2=$("#rpw2").value,m=$("#rmsg");
+ if(!id){m.textContent="Enter a valid student ID (positive whole number).";return}
+ if(p1.length<4){m.textContent="Password needs at least 4 characters.";return}
+ if(p1!==p2){m.textContent="Passwords do not match.";return}
+ var s=find(id);
+ if(s&&s.pw){ if(!confirm("This ID already has a password. Reset it?"))return; s.pw=p1 }
+ else if(s){s.pw=p1}
+ else{mem.push({id:id,name:"",age:"",year:"",course:"",section:"",gpa:"",pw:p1,photo:"",docs:{}})}
+ if(!save())return;
+ rf.reset();rf.hidden=true;lf.hidden=false;$("#lmsg").textContent="";toast("Password saved. You can log in now.")};
+
+function enter(){$("#auth").hidden=true;$("#app").hidden=false;go("home")}
+$("#logout").onclick=function(){me=null;$("#app").hidden=true;$("#auth").hidden=false;$("#drawer").hidden=true};
+
+/* navigation */
+var titles={home:"HOME",docs:"DOCUMENTS",records:"RECORDS"};
+function go(v){["home","docs","records"].forEach(function(n){$("#v-"+n).hidden=n!==v});
+ $("#title").textContent=titles[v];$("#drawer").hidden=true;
+ var bs=document.querySelectorAll("#nav button[data-v]");for(var i=0;i<bs.length;i++)bs[i].className=bs[i].dataset.v===v?"on":"";
+ if(v==="home")renderHome();if(v==="docs")renderDocs();if(v==="records")renderRows()}
+$("#menuBtn").onclick=function(){$("#drawer").hidden=false};
+$("#drawer").onclick=function(e){if(e.target.id==="drawer")$("#drawer").hidden=true};
+var nb=document.querySelectorAll("#nav button[data-v]");for(var i=0;i<nb.length;i++)nb[i].onclick=function(){go(this.dataset.v)};
+
+/* images */
+var BLANK="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#fff"/></svg>');
+function shrink(file,max,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72))};im.onerror=function(){toast("Could not read that image.",1)};im.src=r.result};r.readAsDataURL(file)}
+
+/* home */
+var editing=false;
+function renderHome(){var s=find(me);$("#hPhoto").src=s.photo||BLANK;
+ var ys=(s.year+(s.section?" "+s.section:"")).trim();
+ $("#hView").innerHTML='<h2>'+esc(s.name||"STUDENT NAME")+'</h2><p>STUDENT ID: '+s.id+'</p><p>COURSE: '+esc(s.course)+'</p><p>YEAR &amp; SECTION: '+esc(ys)+'</p><p>GPA: '+(s.gpa!==""?Number(s.gpa).toFixed(2):"")+'</p>';
+ $("#hView").hidden=editing;$("#hEdit").hidden=!editing;$("#saveBtn").disabled=!editing;$("#saveBtn").style.opacity=editing?1:.5;
+ if(editing){$("#eName").value=s.name;$("#eAge").value=s.age;$("#eGpa").value=s.gpa!==""?Number(s.gpa).toFixed(2):"";$("#eCourse").value=s.course;$("#eYear").value=s.year||"1st Year";$("#eSec").value=s.section}}
+$("#editBtn").onclick=function(){editing=true;renderHome()};
+$("#hFile").onchange=function(){var f=this.files[0];if(!f)return;shrink(f,320,function(d){var s=find(me);s.photo=d;if(save())renderHome()})};
+$("#saveBtn").onclick=function(){if(!editing)return;var s=find(me),n=$("#eName").value,c=$("#eCourse").value,sec=$("#eSec").value;
+ var age=posInt($("#eAge").value,120),g=gpaOf($("#eGpa").value);
+ if(!okText(n))return toast("Enter a valid name (no | symbol).",1);
+ if(!age)return toast("Age must be a whole number from 1 to 120.",1);
+ if(!okText(c))return toast("Enter a valid course.",1);
+ if(sec.indexOf("|")>=0)return toast("Section cannot contain |.",1);
+ if(g===null)return toast("GPA must be from 1.00 to 5.00.",1);
+ s.name=n.trim();s.age=age;s.course=c.trim();s.year=$("#eYear").value;s.section=sec.trim();s.gpa=g;
+ if(save()){editing=false;renderHome();toast("Profile saved.")}};
+
+/* documents */
+var DOCS=[["birth","Birth Certificate (PSA)"],["card","Report Card/Grades"],["pic","2×2 Picture"],["id","ID"]];
+function renderDocs(){var s=find(me);$("#dPhoto").src=s.photo||BLANK;
+ $("#dInfo").innerHTML='<h2>'+esc(s.name||"STUDENT NAME")+'</h2><p>STUDENT ID: '+s.id+'</p><p>AGE: '+esc(s.age)+'</p><p>GPA: '+(s.gpa!==""?Number(s.gpa).toFixed(2):"")+'</p><p>YEAR: '+esc(s.year)+'</p>';
+ var h="";DOCS.forEach(function(d){var f=s.docs[d[0]];
+  var box=f?(f.data.indexOf("data:image")===0?'<img src="'+f.data+'" alt="">':esc(f.name)):"Not uploaded";
+  h+='<div class="doc"><div>'+d[1]+'</div><div class="box">'+box+'</div><div class="acts"><button class="up" data-up="'+d[0]+'">'+(f?"Replace":"Upload")+'</button>'+(f?'<button class="btn d" data-rm="'+d[0]+'">Remove</button>':"")+'</div></div>'});
+ $("#docGrid").innerHTML=h}
+var pick=document.createElement("input");pick.type="file";pick.accept="image/*,.pdf";var target=null;
+pick.onchange=function(){var f=pick.files[0];pick.value="";if(!f||!target)return;var k=target,s=find(me);
+ function put(d){s.docs[k]={name:f.name,data:d};if(save())renderDocs();else delete s.docs[k]}
+ if(f.type.indexOf("image/")===0)shrink(f,900,put);
+ else{if(f.size>400000)return toast("PDF must be under 400 KB.",1);var r=new FileReader();r.onload=function(){put(r.result)};r.readAsDataURL(f)}};
+$("#docGrid").onclick=function(e){var u=e.target.dataset.up,x=e.target.dataset.rm;
+ if(u){target=u;pick.click()}
+ if(x){delete find(me).docs[x];save();renderDocs()}};
+
+/* records (linked-list style operations) */
+function renderRows(){var h="";mem.forEach(function(s){h+='<tr><td>'+s.id+'</td><td>'+esc(s.name||"-")+'</td><td>'+esc(s.age||"-")+'</td><td>'+esc(s.year||"-")+'</td><td>'+esc(s.course||"-")+'</td><td>'+(s.gpa!==""?Number(s.gpa).toFixed(2):"-")+'</td><td><button class="btn d" data-del="'+s.id+'">Delete</button></td></tr>'});
+ $("#rows").innerHTML=h||'<tr><td colspan="7" class="empty">No student records found. Add one above.</td></tr>'}
+$("#addForm").onsubmit=function(e){e.preventDefault();
+ var id=posInt($("#aId").value),n=$("#aName").value,age=posInt($("#aAge").value,120),y=$("#aYear").value,c=$("#aCourse").value,g=gpaOf($("#aGpa").value);
+ if(!id)return toast("Invalid ID. Enter a positive integer.",1);
+ if(find(id))return toast("That ID already exists.",1);
+ if(!okText(n))return toast("Invalid name.",1);
+ if(!age)return toast("Invalid age. Enter 1 to 120.",1);
+ if(!okText(y))return toast("Invalid year level.",1);
+ if(!okText(c))return toast("Invalid course.",1);
+ if(g===null)return toast("Invalid GPA. Enter 1.00 to 5.00.",1);
+ mem.push({id:id,name:n.trim(),age:age,year:y.trim(),course:c.trim(),section:"",gpa:g,pw:"",photo:"",docs:{}});
+ if(save()){this.reset();renderRows();toast("Student added successfully.")}};
+$("#rows").onclick=function(e){var id=e.target.dataset.del;if(!id)return;id=parseInt(id,10);
+ if(!confirm("Delete student "+id+"?"))return;
+ mem=mem.filter(function(s){return s.id!==id});save();
+ if(id===me){$("#logout").click();toast("Your account was deleted.");return}
+ renderRows();toast("Student "+id+" deleted.")};
+$("#sortBtn").onclick=function(){if(mem.length<2)return toast("Not enough records to sort.",1);
+ var f=$("#sortSel").value;
+ mem.sort(function(a,b){if(f==="id")return a.id-b.id;if(f==="name")return a.name.toLowerCase()<b.name.toLowerCase()?-1:a.name.toLowerCase()>b.name.toLowerCase()?1:0;return(a.gpa===""?9:a.gpa)-(b.gpa===""?9:b.gpa)});
+ save();renderRows();toast("Records sorted.")};
+
+load();
+})();
+</script>
+</body>
+</html>
